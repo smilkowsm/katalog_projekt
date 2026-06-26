@@ -1,0 +1,36 @@
+{% extends 'katalog/base.html' %}
+{% block body_class %}bg bg-ksiazki{% endblock %}
+{% block content %}
+<h2>KSIĄŻKI</h2>
+<table class="table">
+    <tr>
+        <th>Tytuł</th>
+        <th>Gatunek</th>
+        <th>Rok</th>
+        <th>Autor</th>
+        <th>Wydawnictwo</th>
+        <th>Ocena</th>
+        <th>Akcje</th>
+    </tr>
+    {% for ksiazka in ksiazki %}
+    <tr>
+        <td>{{ ksiazka.tytul }}</td>
+        <td>{{ ksiazka.gatunek }}</td>
+        <td>{{ ksiazka.rok }}</td>
+        <td>{{ ksiazka.autor }}</td>
+        <td>{{ ksiazka.wydawnictwo }}</td>
+        <td>{{ ksiazka.ocena | default:"" }}</td>
+        <td>
+            <a href="{% url 'ocen_ksiazke' ksiazka.id %}">Oceń</a>
+            |
+            <a href="{% url 'usun_ksiazke' ksiazka.id %}">Usuń</a>
+        </td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td colspan="6" style="text-align:center; padding:10px;">
+            <a href="{% url 'dodaj_ksiazke' %}">Dodaj nową książkę</a>
+        </td>
+    </tr>
+</table>
+{% endblock %}

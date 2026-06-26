@@ -1,0 +1,14 @@
+{% extends 'katalog/base.html' %}
+{% block body_class %}bg-index{% endblock %}
+{% block content %}
+<h2>Menu</h2>
+<ul>
+    <li><a href="{% url 'gry' %}">Wyświetl gry</a></li>
+    <li><a href="{% url 'filmy' %}">Wyświetl filmy</a></li>
+    <li><a href="{% url 'ksiazki' %}">Wyświetl książki</a></li>
+    <li><a href="{% url 'dodaj_gre' %}">Dodaj grę</a></li>
+    <li><a href="{% url 'dodaj_film' %}">Dodaj film</a></li>
+    <li><a href="{% url 'dodaj_ksiazke' %}">Dodaj książkę</a></li>
+    <li><a href="{% url 'newsy' %}">Wyszukiwarka newsów</a></li>
+</ul>
+{% endblock %}

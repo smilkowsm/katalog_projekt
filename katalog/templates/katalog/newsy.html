@@ -1,0 +1,47 @@
+{% extends 'katalog/base.html' %}
+{% block body_class %}bg-newsy{% endblock %}
+{% block content %}
+<h2>Wyszukiwarka newsów</h2>
+<form method="POST">
+    {% csrf_token %}
+    <div>
+        <label>Kategoria:</label>
+        <select name="kategoria">
+            <option value="gry">Gry</option>
+            <option value="filmy">Filmy / Seriale</option>
+            <option value="ksiazki">Książki</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Słowo kluczowe:</label>
+        <input
+            type="text"
+            name="klucz"
+            required
+        >
+    <div>
+    <button type="submit">
+        Szukaj
+    </button>
+</form>
+
+{% if wyniki %}
+    <hr>
+    <h3>Znalezione artykuły:</h3>
+    {% for news in wyniki %}
+        <div>
+            <h4>{{ news.tytul }}</h4>
+            <a
+                href="{{ news.link }}"
+                target="_blank"
+            >
+                Przejdź do artykułu
+            </a>
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <div>Brak wyników.<div>
+{% endif %}
+{% endblock %}

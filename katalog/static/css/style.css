@@ -1,0 +1,122 @@
+body {
+    font-family: sans-serif;
+    margin: 0; 
+    padding: 0; 
+    background-color: #eeeeee; 
+    color: #f0f0f0; 
+    font-size: 24px;
+    text-shadow:
+    -1px -1px 0 black,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black;
+    
+}
+
+.bg {
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+.bg-index {
+    background-image: url("../images/baza.jpg");
+    background-size: cover;
+}
+
+.bg-gry {
+    background-image: url("../images/gry.png");
+}
+
+.bg-filmy {
+    background-image: url("../images/filmy.jpg");
+    background-size: cover;
+}
+
+.bg-ksiazki {
+    background-image: url("../images/ksiazki.jpeg");
+}
+
+.bg-newsy {
+    background-image: url("../images/news.jpg");
+    background-size: cover;
+}
+
+.table {
+    background-color: black;
+    color: white;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    border: 1px solid white;
+    padding: 8px;
+}
+
+/*Style linkow*/
+a {
+    color: white;
+}
+
+hr {
+    border: none;
+    border-top: 5px solid rgb(187, 137, 81);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+
+header{
+    padding:  1px 5px; 
+    background-color: rgb(105, 103, 117); 
+    color: rgb(180, 171, 171); 
+}
+nav ul{
+    list-style: none; 
+    margin: 0; 
+}
+nav li{
+    display: inline;
+    margin-right: 1em;
+}
+
+header h1 {
+    color: rgb(230, 224, 224);
+    font-weight: bold;
+}
+
+h2 {
+    color: rgb(238, 236, 236);
+}
+
+footer {
+    bottom: 0; 
+    width: 100%; 
+}
+
+.errorlist {
+    list-style: none !important;
+    color: red;
+    padding-left: 5px;
+    margin: 5px 0;
+}
+
+.errorlist li {
+    list-style: none !important;
+}
+
+.form-row.error label {
+    font-weight: bold;
+    color: darkred;
+}
+
+.form-row.error input,
+.form-row.error textarea,
+.form-row.error select {
+    border: 1px solid red;
+}

@@ -1,0 +1,34 @@
+{% extends 'katalog/base.html' %}
+{% block body_class %}bg bg-gry{% endblock %}
+{% block content %}
+<h2>GRY</h2>
+<table class="table">
+    <tr>
+        <th>Tytuł</th>
+        <th>Gatunek</th>
+        <th>Rok</th>
+        <th>Studio</th>
+        <th>Ocena</th>
+        <th>Akcje</th>
+    </tr>
+    {% for gra in gry %}
+    <tr>
+        <td>{{ gra.tytul }}</td>
+        <td>{{ gra.gatunek }}</td>
+        <td>{{ gra.rok }}</td>
+        <td>{{ gra.studio }}</td>
+        <td>{{ gra.ocena | default:"" }}</td>
+        <td>
+            <a href="{% url 'ocen_gre' gra.id %}">Oceń</a>
+            |
+            <a href="{% url 'usun_gre' gra.id %}">Usuń</a>
+        </td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td colspan="6" style="text-align:center; padding:10px;">
+            <a href="{% url 'dodaj_gre' %}">Dodaj nową grę</a>
+        </td>
+    </tr>
+</table>
+{% endblock %}
